@@ -23,6 +23,11 @@ declare module '*.module.scss' {
 	export default classes;
 }
 
+declare module '*.scss' {
+	const content: string;
+	export default content;
+}
+
 declare module '*.module.sass' {
 	const classes: { [key: string]: string };
 	export default classes;
