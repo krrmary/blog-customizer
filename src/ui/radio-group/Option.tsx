@@ -24,7 +24,8 @@ export const Option = (props: OptionProps) => {
 	useEnterSubmit({ onChange, option });
 
 	const inputId = `${groupName}_radio_item_with_value__${value}`;
-	const isChecked = value === selected.title;
+	const isChecked = value === selected.value;
+	const isColorOption = option.value.startsWith('#');
 
 	return (
 		<div
@@ -44,6 +45,12 @@ export const Option = (props: OptionProps) => {
 				tabIndex={-1}
 			/>
 			<label className={styles.label} htmlFor={inputId}>
+				{isColorOption && (
+					<span
+						className={styles.colorBox}
+						style={{ backgroundColor: option.value }}
+					/>
+				)}
 				<Text size={18} uppercase>
 					{title}
 				</Text>
