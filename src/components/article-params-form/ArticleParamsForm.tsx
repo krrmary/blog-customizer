@@ -64,6 +64,7 @@ export const ArticleParamsForm = ({
 
 	const handleReset = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
+		setFormSettings(defaultArticleState);
 		onReset();
 	};
 
